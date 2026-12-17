@@ -1,9 +1,11 @@
-// Port of src/solver.py: the checks we run before solving, and the
-// 54-letter string the solver needs. (The solving itself comes in Phase 5.)
+// Port of src/solver.py: the checks we run before solving, the
+// 54-letter string the solver needs, and the solving itself (with cubejs).
+
+import Cube from "@/vendor/cubejs";
 
 import type { ColorName } from "@/logic/colors";
 import { type CubeProblem, type Faces, findProblem, type Spot } from "@/logic/pieces";
-import { CENTER_NAMES, FACE_OF_COLOR, FACE_ORDER } from "@/logic/scanSteps";
+import { CENTER_NAMES, FACE_OF_COLOR, FACE_ORDER, type FaceLetter } from "@/logic/scanSteps";
 
 // The 6 colors, in the order we list them in messages.
 const COLORS: ColorName[] = FACE_ORDER.map((face) => CENTER_NAMES[face]);
@@ -65,4 +67,37 @@ export function checkCube(faces: Faces): { message: string; spots: Spot[] } | nu
 // The 54 face letters kociemba expects, e.g. "UUUUUUUUURRR...".
 export function buildKociembaString(faces: Faces): string {
   return FACE_ORDER.map((face) => faces[face].map((color) => FACE_OF_COLOR[color]).join("")).join("");
+}
+
+// One solving step: which face to turn, and how.
+export type Move = {
+  face: FaceLetter;
+  // Looking straight at that face: "cw" = clockwise, "ccw" = counter-clockwise.
+  direction: "cw" | "ccw";
+  double: boolean; // true = turn it twice (then the direction does not matter)
+  notation: string; // the move in cube notation, e.g. "R'" (used for the cube moves, not shown)
+};
+
+// "R" -> clockwise, "R'" -> counter-clockwise, "R2" -> twice.
+export function parseMove(notation: string): Move {
+  const face = notation[0] as FaceLetter;
+  const suffix = notation.slice(1);
+  return {
+    face,
+    direction: suffix === "'" ? "ccw" : "cw",
+    double: suffix === "2",
+    notation,
+  };
+}
+
+const SOLVED_STRING = FACE_ORDER.map((face) => face.repeat(9)).join("");
+
+// The moves that solve the cube. The cube must pass checkCube() first, and
+// the solver tables must be loaded (see src/lib/loadSolver.ts).
+// An already solved cube needs no moves (like the shortcut in solver.py).
+export function solveCube(faces: Faces): Move[] {
+  const facelets = buildKociembaString(faces);
+  if (facelets === SOLVED_STRING) return [];
+  const solution = Cube.fromString(facelets).solve();
+  return solution.split(" ").filter(Boolean).map(parseMove);
 }

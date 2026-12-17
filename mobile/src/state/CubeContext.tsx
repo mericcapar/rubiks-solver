@@ -1,5 +1,4 @@
 // Shared app state: what we scanned, so every screen can use it.
-// (The solution will be added here in Phase 5.)
 
 import { createContext, type ReactNode, use, useState } from "react";
 
