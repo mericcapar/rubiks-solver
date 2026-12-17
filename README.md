@@ -69,3 +69,8 @@ pip install opencv-python numpy PyQt5 kociemba
 python app.py    # the window app (PyQt5)
 python main.py   # the first version, in an OpenCV window
 ```
+
+---
+
+## How this was built
+I designed this app and built it with Claude Code as my coding assistant. I planned the features and user flow, designed the screens, made the technical decisions with Claude's help, and tested every phase on my own iPhone. Claude Code wrote most of the code based on my plans and feedback.
