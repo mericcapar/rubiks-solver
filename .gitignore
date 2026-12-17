@@ -1,0 +1,29 @@
+# Python build files
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.egg-info/
+
+# Python environments
+.venv/
+venv/
+env/
+
+# Node / Expo (the mobile app has its own .gitignore too)
+node_modules/
+.expo/
+web-build/
+
+# Secrets: never commit these
+.env
+.env.*
+*.pem
+*.key
+
+# Personal Claude Code settings for this project
+.claude/settings.local.json
+
+# OS files
+.DS_Store
+Thumbs.db
