@@ -25,15 +25,6 @@ This repo has two apps:
 
 It works offline: the solver runs on the phone.
 
-### Screenshots
-
-<!-- Put your screenshots in docs/screenshots/ and replace the text below with images, e.g.
-     <img src="docs/screenshots/scan.png" width="220"> -->
-
-| Scan | Review | Step by step | All steps |
-| :---: | :---: | :---: | :---: |
-| _screenshot coming soon_ | _screenshot coming soon_ | _screenshot coming soon_ | _screenshot coming soon_ |
-
 ### Run it on your phone with Expo Go
 
 You need [Node.js](https://nodejs.org) (LTS) on your computer and the free **Expo Go** app on your phone.
@@ -49,7 +40,7 @@ Your phone and computer must be on the same Wi-Fi. If it can't connect, try `npx
 
 Run the tests with `npm test`.
 
-### How it is built
+### Tech stack
 
 - [Expo](https://expo.dev) and Expo Router (TypeScript), tested in Expo Go
 - `expo-camera` and `jpeg-js` to read the sticker colors
